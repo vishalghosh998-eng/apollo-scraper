@@ -1,0 +1,16 @@
+services:
+  - type: cron
+    name: apollo-scraper
+    runtime: python
+    schedule: "0 12 * * *"
+    buildCommand: pip install -r requirements.txt && playwright install --with-deps chromium
+    startCommand: python scraper.py
+    envVars:
+      - key: APOLLO_EMAIL
+        sync: false
+      - key: APOLLO_PASSWORD
+        sync: false
+    disk:
+      name: apollo-disk
+      mountPath: /opt/render/project
+      sizeGB: 1
